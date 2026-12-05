@@ -1,0 +1,1763 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgentSphere API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register an organization owner",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "owner@example.test",
+                "password": "synthetic-password",
+                "organization": "Example Studio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Start a session",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "owner@example.test",
+                "password": "synthetic-password"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/auth/forgot": {
+      "post": {
+        "summary": "Simulate a reset request",
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "owner@example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke a session",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Rotate a session",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Get current user and memberships",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/admin": {
+      "get": {
+        "summary": "List organization metadata",
+        "parameters": [],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}": {
+      "get": {
+        "summary": "Read organization settings",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/members": {
+      "get": {
+        "summary": "List members",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "post": {
+        "summary": "Assign a member role",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "builder@example.test",
+                "role": "builder"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/keys": {
+      "get": {
+        "summary": "List execution-reader keys",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create an execution-reader key",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Read-only integration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/keys/{id}": {
+      "delete": {
+        "summary": "Revoke a key",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/dashboard": {
+      "get": {
+        "summary": "Read tenant metrics",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/resources/{kind}": {
+      "get": {
+        "summary": "List tenant resources",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create resource",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Example agent",
+                "config": {
+                  "instructions": "Summarize the supplied text."
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/resources/{kind}/{id}": {
+      "get": {
+        "summary": "Read a resource",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit an agent, workflow, or provider",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Example agent",
+                "config": {
+                  "instructions": "Summarize in two sentences."
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/versions/{id}": {
+      "get": {
+        "summary": "Read revisions",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "post": {
+        "summary": "Propose a revision or restoration",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "config": {
+                  "text": "Summarize in two sentences."
+                },
+                "summary": "Add length guidance"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/versions/{id}/reviews": {
+      "get": {
+        "summary": "List revision reviews",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/versions/{id}/reviews/{review}": {
+      "post": {
+        "summary": "Approve and publish or reject a proposal",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "review",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "decision": "approved"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/tools/{id}/secret": {
+      "put": {
+        "summary": "Store encrypted tool credential",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "value": "synthetic-value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/documents": {
+      "post": {
+        "summary": "Index an uploaded document",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "example.txt",
+                "content": "U3ludGhldGljIG5vdGU="
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/documents/{id}/chunks": {
+      "get": {
+        "summary": "Read document chunks",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/documents/{id}/reindex": {
+      "post": {
+        "summary": "Re-index an uploaded source",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "size": 480,
+                "overlap": 60
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/retrieve": {
+      "post": {
+        "summary": "Search tenant knowledge",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "text": "release notes"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/execute/{kind}/{id}": {
+      "post": {
+        "summary": "Queue an execution",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "input": "Synthetic release notes."
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/executions": {
+      "get": {
+        "summary": "List executions",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/executions/{id}": {
+      "get": {
+        "summary": "Read execution and trace",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/executions/{id}/events": {
+      "get": {
+        "summary": "Stream execution snapshots for up to 30 seconds",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/executions/{id}/cancel": {
+      "post": {
+        "summary": "Cancel execution",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/approvals": {
+      "get": {
+        "summary": "List approvals",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/approvals/{id}/{position}": {
+      "post": {
+        "summary": "Decide approval",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "position",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "decision": "approved"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/audit": {
+      "get": {
+        "summary": "List audit events",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    },
+    "/organizations/{tenant}/usage": {
+      "get": {
+        "summary": "Read usage and invoices",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Set quota and simulated plan",
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "quota": 100000,
+                "plan": "team",
+                "spendingLimit": 50000
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Resource unavailable"
+          },
+          "409": {
+            "description": "State conflict"
+          },
+          "503": {
+            "description": "Dependency unavailable"
+          },
+          "2XX": {
+            "description": "Successful operation"
+          }
+        }
+      }
+    }
+  }
+}

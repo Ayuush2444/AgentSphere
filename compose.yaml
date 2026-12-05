@@ -1,0 +1,89 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      POSTGRES_DB: agentsphere
+      POSTGRES_USER: agentsphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","agentsphere","-d","agentsphere"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server","--appendonly","yes"]
+    restart: unless-stopped
+    mem_limit: 256m
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  processor:
+    build:
+      context: .
+      dockerfile: processor/Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    build: ./backend
+    restart: unless-stopped
+    mem_limit: 512m
+    ports: ["127.0.0.1:${COMPOSE_API_PORT:-14080}:4000"]
+    environment: &api-environment
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://agentsphere:${POSTGRES_PASSWORD}@postgres:5432/agentsphere
+      PROCESSOR_URL: http://processor:8000
+      PGVECTOR: "1"
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      STORAGE_SECRET: ${STORAGE_SECRET:?Set STORAGE_SECRET in .env}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      processor: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:4000/readiness').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  worker:
+    build: ./backend
+    command: ["node","src/worker.ts"]
+    restart: unless-stopped
+    mem_limit: 512m
+    environment: *api-environment
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","try { process.exit(Date.now()-require('node:fs').statSync('/tmp/agentsphere-worker-heartbeat').mtimeMs<35000?0:1) } catch { process.exit(1) }"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+    stop_grace_period: 25s
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    mem_limit: 512m
+    ports: ["127.0.0.1:${COMPOSE_WEB_PORT:-13080}:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 8

@@ -1,0 +1,28 @@
+{
+  "digest": "2afcef7f30f2388d08ca2402075be72d9b4d6380e1e95bf3559a17b7dc933159",
+  "files": {
+    "backend/package-lock.json": "bbb9aee097bdd8693db454d62c2a5dcb404631a50ecab5d90b74baeb765e6962",
+    "backend/migrations/001_core.sql": "c0a63277ae57e16c5120d85ca8b2a84c40ff290b1f87a5b0414796c42eb9508e",
+    "backend/migrations/002_operational.sql": "2fc7453c4988fafcce270a9764c00336c470f4d0b039975ee78238c8bf875d84",
+    "backend/src/api.ts": "9abb0dc96c84866359c83cc719b5c923647f84d53b20aa33328c9af8418b8ac0",
+    "backend/src/auth.ts": "f305245f4a968d071c7c2201d8e39f7cf918192873f51a6257289df7d6875540",
+    "backend/src/db.ts": "4a09881721eb25750b87ef523b989eda4fa5ade07d3897270522374820145a72",
+    "backend/src/engine.ts": "7d74055a33c608a870f0f49700318d9acf64f57d03d3b3cff0585d4bacf2fd97",
+    "backend/src/openapi.ts": "94384ad080159ee1707ec408d84d2519be4f0bc24ee6d95eda6032db3af5ef0c",
+    "backend/src/policy.ts": "f8e4ccf580eebe258c5387402449168705b0cceefe5895bf72b84f3dca1fc1db",
+    "backend/src/seed.ts": "779727eb2b22ec6bb4cd48418b5f08dc815b9d1aad0acfefe3b7b9817e261a97",
+    "backend/src/server.ts": "32298d5eb91b67a429ccf8df75e91c1e8010edcbb7790607b387327d0e8f5e3e",
+    "backend/src/worker.ts": "7b3c469a7e85f005cd8875854bacb6becddd729c33ff76881aa00ffbf0fdb03a",
+    "compose.yaml": "e2b8b4f00dc4e743939ac649c7ba0d646cdd7f1d52261b4eb614e16462723246",
+    "frontend/package-lock.json": "b151b381936257d8e1f707e6122a01767baaae7ee29cbd52700112d19b462796",
+    "frontend/app/layout.tsx": "2f8a3c684d6c12d91dfb219dfd7bb51155379a0c2586f1f7c025776342eb6746",
+    "frontend/app/page.tsx": "4fbacd5698b337590341d9c2661e84dddc9e57c36912d71d92001f670b14abb4",
+    "frontend/app/styles.css": "f77170792cbf24dedfa0b847fb7b667ce4c153a0daacea6d439b7fea75c70959",
+    "frontend/components/StatusPill.tsx": "d1deaf95ea26bc8e47353eb4bf324a640a314e6096f5031e69aa73e2087bc76b",
+    "processor/benchmark.py": "9df710fb343184860d33dd192e3a6520488bb58eb48f5d5718c3f2454b9a3d81",
+    "processor/evaluate.py": "aeff36e835272a4ce06edf0224e7c7ced97241f971dae2f4e1a4b7d622f009a5",
+    "processor/main.py": "925c619d3aac31b7664a819bb076ecd805ea793d328fea2a0b21c24715248dd6",
+    "processor/test_processor.py": "7715f517169fcd03e242f093d55ff159c02827d82131bab79133c152858656b1",
+    "requirements.txt": "f826aa19e7fc9522502a2918e10e8859988c5d2f49ae64ac567b559fe22841d4"
+  }
+}

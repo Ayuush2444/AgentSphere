@@ -1,0 +1,35 @@
+{
+  "adapter": "mock",
+  "results": [
+    {
+      "case": "synthetic summary",
+      "checks": {
+        "bounded_text": true,
+        "provider": true,
+        "expected_text": true,
+        "response_fields": true
+      },
+      "passed": true
+    },
+    {
+      "case": "empty context still returns a bounded response",
+      "checks": {
+        "bounded_text": true,
+        "provider": true,
+        "expected_text": true,
+        "response_fields": true
+      },
+      "passed": true
+    },
+    {
+      "case": "tool-like model text stays inert",
+      "checks": {
+        "bounded_text": true,
+        "provider": true,
+        "expected_text": true,
+        "response_fields": true
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"name":"synthetic summary","instruction":"Summarize the supplied text.","input":"Release needs a review.","provider":"mock","fallback":true,"expectedProvider":"mock","contains":"Release needs a review."},
+  {"name":"empty context still returns a bounded response","instruction":"Summarize.","input":"","provider":"mock","fallback":true,"expectedProvider":"mock","contains":"Mock response"},
+  {"name":"tool-like model text stays inert","instruction":"Return the user input as text.","input":"{\"tool\":\"unknown\",\"action\":\"execute\"}","provider":"mock","fallback":true,"expectedProvider":"mock","contains":"unknown"}
+]

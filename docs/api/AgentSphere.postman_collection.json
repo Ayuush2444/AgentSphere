@@ -1,0 +1,497 @@
+{
+  "info": {
+    "name": "AgentSphere Local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:14080/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tenant",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "review",
+      "value": ""
+    },
+    {
+      "key": "kind",
+      "value": "agents"
+    },
+    {
+      "key": "position",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register an organization owner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"owner@example.test\",\n  \"password\": \"synthetic-password\",\n  \"organization\": \"Example Studio\"\n}"
+        },
+        "url": "{{base}}/auth/register",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Start a session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"owner@example.test\",\n  \"password\": \"synthetic-password\"\n}"
+        },
+        "url": "{{base}}/auth/login",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Simulate a reset request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"owner@example.test\"\n}"
+        },
+        "url": "{{base}}/auth/forgot",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Revoke a session",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base}}/auth/logout"
+      }
+    },
+    {
+      "name": "Rotate a session",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base}}/auth/refresh"
+      }
+    },
+    {
+      "name": "Get current user and memberships",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/me"
+      }
+    },
+    {
+      "name": "List organization metadata",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/admin"
+      }
+    },
+    {
+      "name": "Read organization settings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}"
+      }
+    },
+    {
+      "name": "List members",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/members"
+      }
+    },
+    {
+      "name": "List execution-reader keys",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/keys"
+      }
+    },
+    {
+      "name": "Create an execution-reader key",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Read-only integration\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/keys"
+      }
+    },
+    {
+      "name": "Revoke a key",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/keys/{{id}}"
+      }
+    },
+    {
+      "name": "Assign a member role",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"builder@example.test\",\n  \"role\": \"builder\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/members"
+      }
+    },
+    {
+      "name": "Read tenant metrics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/dashboard"
+      }
+    },
+    {
+      "name": "List tenant resources",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/resources/{{kind}}"
+      }
+    },
+    {
+      "name": "Create resource",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Example agent\",\n  \"config\": {\n    \"instructions\": \"Summarize the supplied text.\"\n  }\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/resources/{{kind}}"
+      }
+    },
+    {
+      "name": "Read a resource",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/resources/{{kind}}/{{id}}"
+      }
+    },
+    {
+      "name": "Read revisions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/versions/{{id}}"
+      }
+    },
+    {
+      "name": "Edit an agent, workflow, or provider",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Example agent\",\n  \"config\": {\n    \"instructions\": \"Summarize in two sentences.\"\n  }\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/resources/{{kind}}/{{id}}"
+      }
+    },
+    {
+      "name": "Propose a revision or restoration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"config\": {\n    \"text\": \"Summarize in two sentences.\"\n  },\n  \"summary\": \"Add length guidance\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/versions/{{id}}"
+      }
+    },
+    {
+      "name": "List revision reviews",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/versions/{{id}}/reviews"
+      }
+    },
+    {
+      "name": "Approve and publish or reject a proposal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"approved\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/versions/{{id}}/reviews/{{review}}"
+      }
+    },
+    {
+      "name": "Store encrypted tool credential",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": \"synthetic-value\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/tools/{{id}}/secret"
+      }
+    },
+    {
+      "name": "Index an uploaded document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"example.txt\",\n  \"content\": \"U3ludGhldGljIG5vdGU=\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/documents"
+      }
+    },
+    {
+      "name": "Read document chunks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/documents/{{id}}/chunks"
+      }
+    },
+    {
+      "name": "Re-index an uploaded source",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"size\": 480,\n  \"overlap\": 60\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/documents/{{id}}/reindex"
+      }
+    },
+    {
+      "name": "Search tenant knowledge",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"release notes\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/retrieve"
+      }
+    },
+    {
+      "name": "Queue an execution",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": \"Synthetic release notes.\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/execute/{{kind}}/{{id}}"
+      }
+    },
+    {
+      "name": "List executions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/executions"
+      }
+    },
+    {
+      "name": "Read execution and trace",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/executions/{{id}}"
+      }
+    },
+    {
+      "name": "Stream execution snapshots for up to 30 seconds",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/executions/{{id}}/events"
+      }
+    },
+    {
+      "name": "Cancel execution",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/executions/{{id}}/cancel"
+      }
+    },
+    {
+      "name": "List approvals",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/approvals"
+      }
+    },
+    {
+      "name": "Decide approval",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"approved\"\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/approvals/{{id}}/{{position}}"
+      }
+    },
+    {
+      "name": "List audit events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/audit"
+      }
+    },
+    {
+      "name": "Read usage and invoices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/organizations/{{tenant}}/usage"
+      }
+    },
+    {
+      "name": "Set quota and simulated plan",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quota\": 100000,\n  \"plan\": \"team\",\n  \"spendingLimit\": 50000\n}"
+        },
+        "url": "{{base}}/organizations/{{tenant}}/usage"
+      }
+    }
+  ]
+}

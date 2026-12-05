@@ -1,0 +1,3 @@
+Synthetic release policy
+A reviewer must confirm the intended audience, review date, and accountable owner before a document is published.
+Unreviewed materials remain in the draft queue.
