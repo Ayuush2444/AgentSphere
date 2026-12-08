@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { StatusPill } from '../components/StatusPill';
 
+
 const nav = [
   ['dashboard','Overview','◫'],['agents','Agent Studio','✦'],['prompts','Prompt Studio','¶'],['workflows','Workflows','⑂'],
   ['documents','Knowledge','▤'],['tools','Tool Registry','⌘'],['executions','Executions','▷'],['approvals','Approvals','✓'],
